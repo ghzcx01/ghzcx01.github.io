@@ -1,1 +1,82 @@
-"Hello World" 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Chenxi Zhao, computer science PhD student at Clemson University. Research in 3D human reconstruction, panoramic vision, and scene geometry.">
+<title>Chenxi Zhao · Computer Vision</title>
+<link rel="icon" href="assets/cz.svg">
+<link rel="stylesheet" href="style.css">
+<script src="terrain.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+<symbol id="bib" viewBox="0 0 24 24"><path d="M9 3C3 3 10 12 3 12c7 0 0 9 6 9M15 3c6 0-1 9 6 9-7 0 0 9-6 9"/></symbol>
+<symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m5 5 14 14M5 19 19 5M12 2q0 10 10 10M2 12q10 0 10 10"/></symbol>
+<symbol id="hill" viewBox="0 0 24 24"><path d="M1 20 9 5l8 15H1Zm12-8 3-4 7 12h-6M6.5 10l2.5 2 2.5-2"/></symbol>
+<symbol id="spin" viewBox="0 0 24 24"><path d="M9 17c-4-.5-7-2.4-7-5 0-3 4.5-5 10-5s10 2 10 5c0 2.6-3 4.5-7 5M6 13.5 9.5 17 6 20"/></symbol>
+<symbol id="restore" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1.2 7"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="logo" href="#top" aria-label="Chenxi Zhao, home"><img src="assets/cz.svg" width="46" height="46" alt="CZ 21"></a>
+<nav aria-label="Main"><a href="#about" aria-current="location">About</a><a href="#publications">Publications</a><a href="#background">Background</a></nav>
+<button id="theme" aria-label="Switch to dark mode" title="Switch theme"><svg><use href="#moon"/></svg></button>
+</div></header>
+<main class="wrap">
+<section id="about">
+<div class="bio">
+<h1>Chenxi Zhao<span>.</span></h1>
+<p class="role">PhD student in Computer Science at <a href="https://www.clemson.edu/cecas/departments/computing/">Clemson University</a></p>
+<p>I study how much 3D structure we can recover from a few images. Sometimes that means reconstructing a person from sparse views. Other times it means figuring out the shape of a room from a single 360° panorama.</p>
+<p>These days, I’m exploring how vision-language models can turn panoramic images into 3D room layouts.</p>
+<div class="profiles">
+<a href="mailto:chenxiz@clemson.edu" title="chenxiz@clemson.edu"><svg viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+<a href="https://scholar.google.com/citations?user=ao1oexUAAAAJ&amp;hl=en&amp;oi=sra"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M0 9 12 2l12 7-12 7zM5 13.5 12 18l7-4.5V18q-7 6-14 0z"/><path d="M22 10v7"/></svg>Scholar</a>
+<a href="https://github.com/ghzcx01"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.1.78-.25.78-.55l-.01-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.13c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<a href="https://orcid.org/0000-0002-6312-5316"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.4"/><path d="M7.5 10v7M7.5 7h.01M11 8h2a4.5 4.5 0 0 1 0 9h-2z"/></svg>ORCID</a>
+<a class="cv" href="Chenxi-Zhao-CV.pdf"><svg><use href="#paper"/></svg>CV</a>
+</div>
+</div>
+<figure>
+<canvas width="1100" height="720" id="scene" tabindex="0" aria-label="Mountain point cloud. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+<figcaption><svg><use href="#spin"/></svg>Drag to rotate<span></span><button title="Reset view" aria-label="Reset view" id="reset"><svg><use href="#restore"/></svg></button><button title="Show basketball" aria-label="Show basketball" id="swap"><svg><use href="#ball"/></svg></button></figcaption>
+</figure>
+</section>
+<section id="publications">
+<div class="heading"><h2>Selected publications</h2>
+<div class="filters" role="group" aria-label="Filter publications"><button aria-pressed="true">All</button><button aria-pressed="false">Humans</button><button aria-pressed="false">Scenes</button><button aria-pressed="false">Surfaces</button></div>
+</div>
+<div id="papers"><noscript><style>.resources button,.filters,figure,#theme{display:none}#about{display:block}</style><article data-topic="Humans"><a class="pipeline" href="assets/SMVRTplus-pipeline.png"><img loading="lazy" alt="SMVRT+ pipeline from posed images through metric geometry and feature fusion to a textured mesh." src="assets/SMVRTplus-pipeline.png"><span aria-hidden="true">+</span></a><div><div class="venue">MIG 2026</div><h3><a href="https://doi.org/10.1145/3828647.3857306">SMVRT+: Sparse Multi-View Textured Human Reconstruction</a></h3><p class="authors"><strong>Chenxi Zhao</strong>, Chuanmao Fan, Ye Duan</p><p class="summary">We use metric depth to recover a human mesh and fill gaps in its texture where none of the cameras could see.</p><div class="resources"><a href="https://doi.org/10.1145/3828647.3857306"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><a href="https://ghzcx01.github.io/SMVRT-page/#:~:text=SMVRT%2B%3A%20Textured%20Human%20Reconstruction">Project</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article>
+<article data-topic="Scenes"><a class="pipeline" href="assets/PanoSplat-pipeline.png"><img loading="lazy" alt="PanoSplat pipeline showing depth estimation, Gaussian prediction and novel view enhancement." src="assets/PanoSplat-pipeline.png"><span aria-hidden="true">+</span></a><div><div class="venue">MIG 2026</div><h3><a href="https://doi.org/10.1145/3828647.3857302">PanoSplat: Feed-Forward Gaussian Splatting from a Single Indoor Panorama</a></h3><p class="authors">Payal Mohadikar, Kevin Xue, <strong>Chenxi Zhao</strong>, Ye Duan</p><p class="summary">A single 360° photo gives us a 3D room made of Gaussians that we can render from new viewpoints.</p><div class="resources"><a href="https://doi.org/10.1145/3828647.3857302"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article>
+<article data-topic="Humans"><a class="pipeline" href="assets/SMVRT-pipeline.svg"><img loading="lazy" alt="SMVRT architecture with multi-view feature fusion and occupancy prediction." src="assets/SMVRT-pipeline.svg"><span aria-hidden="true">+</span></a><div><div class="venue">CVPR 2026</div><h3><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fan_SMVRT_Implicit_Human_3D_Modeling_Using_Sparse_Multi-View_Volumetric_Reconstruction_CVPR_2026_paper.html">SMVRT: Implicit Human 3D Modeling Using Sparse Multi-View Volumetric Reconstruction with Transformer Fusion</a></h3><p class="authors">Chuanmao Fan, <strong>Chenxi Zhao</strong>, Ye Duan</p><p class="summary">We combine features from a few camera views in a 3D volume to reconstruct the surface of a clothed person.</p><div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Fan_SMVRT_Implicit_Human_3D_Modeling_Using_Sparse_Multi-View_Volumetric_Reconstruction_CVPR_2026_paper.html"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><a href="https://ghzcx01.github.io/SMVRT-page/">Project</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article>
+<article data-topic="Scenes"><a class="pipeline" href="assets/GBGSLAM-pipeline.jpg"><img loading="lazy" alt="GBG-SLAM tracking, keyframe selection and Gaussian mapping pipeline." src="assets/GBGSLAM-pipeline.jpg"><span aria-hidden="true">+</span></a><div><div class="venue">CVPRW 2026 · URVIS</div><h3><a href="https://openaccess.thecvf.com/content/CVPR2026W/URVIS/papers/Fan_GBG-SLAM_Key-frame_Centered_Monocular_Gaussian_SLAM_with_Scale_Consistent_Dense_CVPRW_2026_paper.pdf">GBG-SLAM: Key-frame Centered Monocular Gaussian SLAM with Scale Consistent Dense Geometry Boosting</a></h3><p class="authors">Chuanmao Fan, <strong>Chenxi Zhao</strong>, Ye Duan</p><p class="summary">Anchoring 3D Gaussians to keyframes lets us update the scene map when camera poses change.</p><div class="resources"><a href="https://openaccess.thecvf.com/content/CVPR2026W/URVIS/papers/Fan_GBG-SLAM_Key-frame_Centered_Monocular_Gaussian_SLAM_with_Scale_Consistent_Dense_CVPRW_2026_paper.pdf"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><a href="https://ghzcx01.github.io/gbg-slam-page/">Project</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article>
+<article data-topic="Surfaces"><a class="pipeline" href="assets/PVT-pipeline.png"><img loading="lazy" alt="Point-voxel transformer encoder and multi-level implicit field decoder." src="assets/PVT-pipeline.png"><span aria-hidden="true">+</span></a><div><div class="venue">WACV 2025</div><h3><a href="https://openaccess.thecvf.com/content/WACV2025/papers/Fan_PVT_An_Implicit_Surface_Reconstruction_Framework_via_Point_Voxel_Geometric-Aware_WACV_2025_paper.pdf">PVT: An Implicit Surface Reconstruction Framework via Point Voxel Geometric-Aware Transformer</a></h3><p class="authors">Chuanmao Fan*, <strong>Chenxi Zhao*</strong>, Ye Duan</p><p class="summary">A transformer connects local point features with the surrounding voxel grid to reconstruct surfaces from point clouds.</p><div class="resources"><a href="https://openaccess.thecvf.com/content/WACV2025/papers/Fan_PVT_An_Implicit_Surface_Reconstruction_Framework_via_Point_Voxel_Geometric-Aware_WACV_2025_paper.pdf"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article>
+<article data-topic="Surfaces"><a class="pipeline" href="assets/PVIF-pipeline.png"><img loading="lazy" alt="Point and volume U-Net branches for implicit surface reconstruction." src="assets/PVIF-pipeline.png"><span aria-hidden="true">+</span></a><div><div class="venue">Graphics Interface 2024</div><h3><a href="https://doi.org/10.1145/3670947.3670950">Point Voxel Bi-directional Fusion Implicit Field for 3D Reconstruction</a></h3><p class="authors">Chuanmao Fan*, <strong>Chenxi Zhao*</strong>, Kevin Xue, Ye Duan</p><p class="summary">Points and voxels exchange features in both directions to capture fine surface details and the overall shape.</p><div class="resources"><a href="https://doi.org/10.1145/3670947.3670950"><svg aria-hidden="true"><use href="#paper"/></svg>Paper</a><button><svg aria-hidden="true"><use href="#bib"/></svg>BibTeX</button></div></div></article></noscript></div>
+<p class="note">* Equal contribution. <a href="https://scholar.google.com/citations?user=ao1oexUAAAAJ&amp;hl=en&amp;oi=sra">Full publication list on Google Scholar</a></p>
+</section>
+<section id="background">
+<h2>Background</h2>
+<div class="study"><p>Before working on 3D vision, I studied medical image segmentation. One of my first research questions was how to fill in the contours between annotated slices of a scan.</p>
+<div><p><b>Clemson University</b><time>2024 – present</time><br>PhD student, Computer Science</p><p><b>University of Missouri</b><time>2019 – 2024</time><br>Doctoral studies, Computer Science</p><p><b>Jilin University</b><time>2014 – 2018</time><br>BS, Computer Science and Technology</p></div></div>
+</section>
+<footer><a href="mailto:chenxiz@clemson.edu">chenxiz@clemson.edu</a><a href="#top">Back to top</a></footer>
+</main>
+<dialog aria-labelledby="bibtitle"><div><h2 id="bibtitle">BibTeX</h2><button id="close" aria-label="Close">×</button></div><pre></pre><button id="copy">Copy citation</button></dialog>
+<dialog id="pipelineViewer" aria-labelledby="pipelineLabel">
+ <div class="diagramPanel">
+  <div class="diagramTools">
+   <h2 id="pipelineLabel">Pipeline</h2>
+   <a id="pipelineSource" target="_blank" rel="noopener">Paper</a>
+   <button id="pipelineZoom" aria-pressed="false">Zoom in</button>
+   <button id="pipelineClose" aria-label="Close figure">×</button>
+  </div>
+  <div id="pipelineViewport" tabindex="0" role="region" aria-label="Pipeline diagram">
+   <img id="pipelineImage" alt="">
+  </div>
+ </div>
+</dialog>
+</body></html>

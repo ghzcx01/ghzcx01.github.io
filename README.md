@@ -1,37 +1,17 @@
-## Welcome to GitHub Pages
+# Chenxi Zhao
 
-You can use the [editor on GitHub](https://github.com/ghzcx01/ghzcx01.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+A static personal site. Open index.html in any modern browser. No build step or third-party services are required.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+## GitHub Pages
 
-### Markdown
+Use the repository ghzcx01/ghzcx01.github.io. If a homepage already exists, review changes on a branch before replacing its files. Keep any existing CNAME and project directories. Put the contents of this archive at the repository root, with index.html at the top level. In Settings > Pages select Deploy from a branch, main, /(root), then save. Check the Pages deployment before sharing https://ghzcx01.github.io/.
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## Editing
 
-```markdown
-Syntax highlighted code block
-
-# Header 1
-## Header 2
-### Header 3
-
-- Bulleted
-- List
-
-1. Numbered
-2. List
-
-**Bold** and _Italic_ and `Code` text
-
-[Link](url) and ![Image](src)
-```
-
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/ghzcx01/ghzcx01.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+- index.html contains the bio, profile links, education and a no-JavaScript publication fallback.
+- main.js contains paper entries, filtering, citations, and controls. When adding a paper, update the fallback in index.html as well.
+- The pipeline thumbnails open an enlarged diagram. Select Zoom in to scroll the details. Escape closes the viewer.
+- SMVRT+ uses Figure 1 from the LaTeX source. SMVRT uses the architecture SVG from the CVPR source with a responsive viewBox. GBG-SLAM uses the original tracking and mapping JPG. PanoSplat uses slide 4 of the MIG talk. PVT and Point Voxel Bi-directional Fusion use Figure 2 from pages 4 and 5 of their respective PDFs.
+- The pipeline entries in main.js and the static fallback in index.html use relative asset paths. Keep both in sync when updating a figure.
+- terrain.js contains the interactive landscape and basketball. style.css controls appearance.
+- Chenxi-Zhao-CV.pdf is a condensed public CV. Avoid replacing it with a document that contains private information.
